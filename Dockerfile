@@ -72,9 +72,10 @@ EXPOSE 9001 9002
 
 ENV HTTP_PORT=9001
 ENV GRPC_PORT=9002
+ENV DEFAULT_INSERT_TTL_SECONDS=15552000
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD wget --quiet --tries=1 --spider http://localhost:9001/health || exit 1
+CMD wget --quiet --tries=1 --spider http://localhost:${HTTP_PORT}/health || exit 1
 
 CMD ["./rocksdb-node"]

@@ -26,7 +26,13 @@ func main() {
 	}
 
 	// ── Storage ────────────────────────────────────────────────────────────────
-	db, err := store.Open(cfg.DataDir)
+	db, err := store.Open(cfg.DataDir, store.StoreOptions{
+		DefaultTTLSeconds: cfg.DefaultTTLSeconds,
+		BlockCacheMB:      cfg.BlockCacheMB,
+		WriteBufferMB:     cfg.WriteBufferMB,
+		MaxWriteBuffers:   cfg.MaxWriteBuffers,
+		MaxBGJobs:         cfg.MaxBGJobs,
+	})
 	if err != nil {
 		log.Fatalf("failed to open store: %v", err)
 	}

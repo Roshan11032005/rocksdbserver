@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  shard1:
+    build: .
+    ports:
+      - "4001:4000"
+      - "4101:4100"
+    environment:
+      - HTTP_PORT=4000
+      - GRPC_PORT=4100
+    volumes:
+      - ./data/shard1:/data/rocksdb
+
+  shard2:
+    build: .
+    ports:
+      - "4002:4000"
+      - "4102:4100"
+    environment:
+      - HTTP_PORT=4000
+      - GRPC_PORT=4100
+    volumes:
+      - ./data/shard2:/data/rocksdb
+
+  shard3:
+    build: .
+    ports:
+      - "4003:4000"
+      - "4103:4100"
+    environment:
+      - HTTP_PORT=4000
+      - GRPC_PORT=4100
+    volumes:
+      - ./data/shard3:/data/rocksdb
+
+  shard4:
+    build: .
+    ports:
+      - "4004:4000"
+      - "4104:4100"
+    environment:
+      - HTTP_PORT=4000
+      - GRPC_PORT=4100
+    volumes:
+      - ./data/shard4:/data/rocksdb
+
+  shard5:
+    build: .
+    ports:
+      - "4005:4000"
+      - "4105:4100"
+    environment:
+      - HTTP_PORT=4000
+      - GRPC_PORT=4100
+    volumes:
+      - ./data/shard5:/data/rocksdb
